@@ -1,0 +1,267 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidOptionalHttpsUrl(url) {
+      return url is string &&
+        url.size() <= 500 &&
+        (url.size() == 0 || url.matches('^https://.*'));
+    }
+
+    function isValidStringList(items, maxLen) {
+      return items is list &&
+        items.size() <= maxLen &&
+        (items.size() == 0 || items[0] is string);
+    }
+
+    function isValidKnowledgeEntry(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.content is string && data.content.size() >= 10 && data.content.size() <= 2000 &&
+        data.category in ['TECH', 'SCIENCE', 'HISTORY', 'NEWS', 'GENERAL'] &&
+        isValidOptionalHttpsUrl(data.sourceUrl) &&
+        data.status in ['PENDING', 'APPROVED', 'REJECTED'] &&
+        data.verificationStatus in ['UNVERIFIED', 'VERIFIED', 'NEEDS_REVIEW', 'CONTRADICTED'] &&
+        data.confidenceScore is int && data.confidenceScore >= 0 && data.confidenceScore <= 100 &&
+        data.evidenceSummary is string && data.evidenceSummary.size() <= 1200 &&
+        isValidStringList(data.verificationSources, 8) &&
+        data.reviewNote is string && data.reviewNote.size() <= 400 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt) &&
+        (!('verifiedAt' in data) || isValidTimestamp(data.verifiedAt));
+    }
+
+    function isValidChatMessage(data) {
+      return data.role in ['user', 'model'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 12000 &&
+        data.modelUsed is string && data.modelUsed.size() <= 80 &&
+        data.ttftMs is int && data.ttftMs >= 0 && data.ttftMs <= 300000 &&
+        data.durationMs is int && data.durationMs >= 0 && data.durationMs <= 300000 &&
+        data.outputTokens is int && data.outputTokens >= 0 && data.outputTokens <= 100000 &&
+        data.promptTokens is int && data.promptTokens >= 0 && data.promptTokens <= 200000 &&
+        data.tokensPerSecond is number && data.tokensPerSecond >= 0 && data.tokensPerSecond <= 10000 &&
+        data.exactTokenCount is bool &&
+        data.usedWebSearch is bool &&
+        data.knowledgeCount is int && data.knowledgeCount >= 0 && data.knowledgeCount <= 50 &&
+        isValidStringList(data.sourceTitles, 10) &&
+        isValidStringList(data.sourceUrls, 10) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidChatThread(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.modelTier in ['XM1', 'XM1_FAST'] &&
+        data.lastPreview is string && data.lastPreview.size() <= 240 &&
+        data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 5000 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidApiKeyRecord(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.keyPrefix is string && data.keyPrefix.size() >= 8 && data.keyPrefix.size() <= 40 &&
+        data.keyHash is string && data.keyHash.matches('^[a-f0-9]{64}$') &&
+        data.scopes is list && data.scopes.size() >= 1 && data.scopes.size() <= 4 &&
+        data.scopes.hasOnly(['chat', 'web_search', 'knowledge_read', 'knowledge_verify']) &&
+        data.status in ['ACTIVE', 'REVOKED'] &&
+        data.usageCount is int && data.usageCount >= 0 && data.usageCount <= 1000000 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt) &&
+        (!('lastUsedAt' in data) || isValidTimestamp(data.lastUsedAt));
+    }
+
+    match /knowledgeEntries/{entryId} {
+      allow get: if isSignedIn() && isValidId(entryId) &&
+        (existing().ownerId == request.auth.uid || existing().status == 'APPROVED');
+
+      allow list: if isSignedIn() &&
+        (resource.data.ownerId == request.auth.uid || resource.data.status == 'APPROVED');
+
+      allow create: if isSignedIn() &&
+        isValidId(entryId) &&
+        isValidKnowledgeEntry(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'PENDING' &&
+        incoming().verificationStatus == 'UNVERIFIED' &&
+        incoming().confidenceScore == 0 &&
+        incoming().evidenceSummary == '' &&
+        incoming().reviewNote == '' &&
+        incoming().keys().hasAll([
+          'ownerId', 'authorName', 'title', 'content', 'category', 'sourceUrl',
+          'status', 'verificationStatus', 'confidenceScore', 'evidenceSummary',
+          'verificationSources', 'reviewNote', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'ownerId', 'authorName', 'title', 'content', 'category', 'sourceUrl',
+          'status', 'verificationStatus', 'confidenceScore', 'evidenceSummary',
+          'verificationSources', 'reviewNote', 'createdAt', 'updatedAt'
+        ]);
+
+      allow update: if isSignedIn() &&
+        isValidId(entryId) &&
+        isValidKnowledgeEntry(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        existing().ownerId == request.auth.uid &&
+        existing().status == 'PENDING' &&
+        (
+          (
+            incoming().status == 'PENDING' &&
+            incoming().verificationStatus in ['VERIFIED', 'NEEDS_REVIEW', 'CONTRADICTED'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'verificationStatus', 'confidenceScore', 'evidenceSummary',
+              'verificationSources', 'verifiedAt', 'updatedAt'
+            ])
+          ) ||
+          (
+            (
+              (incoming().status == 'APPROVED' && existing().verificationStatus != 'UNVERIFIED') ||
+              incoming().status == 'REJECTED'
+            ) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'reviewNote', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isSignedIn() &&
+        isValidId(entryId) &&
+        existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/messages/{messageId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(messageId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() &&
+        request.auth.uid == userId &&
+        isValidId(messageId) &&
+        isValidChatMessage(incoming()) &&
+        incoming().keys().hasAll([
+          'role', 'text', 'modelUsed', 'ttftMs', 'durationMs', 'outputTokens',
+          'promptTokens', 'tokensPerSecond', 'exactTokenCount', 'usedWebSearch',
+          'knowledgeCount', 'sourceTitles', 'sourceUrls', 'createdAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'role', 'text', 'modelUsed', 'ttftMs', 'durationMs', 'outputTokens',
+          'promptTokens', 'tokensPerSecond', 'exactTokenCount', 'usedWebSearch',
+          'knowledgeCount', 'sourceTitles', 'sourceUrls', 'createdAt'
+        ]);
+      allow update: if false;
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(messageId);
+    }
+
+    match /users/{userId}/threads/{threadId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(threadId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+        request.auth.uid == userId &&
+        isValidId(threadId) &&
+        isValidChatThread(incoming()) &&
+        incoming().keys().hasAll([
+          'title', 'modelTier', 'lastPreview', 'messageCount', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'title', 'modelTier', 'lastPreview', 'messageCount', 'createdAt', 'updatedAt'
+        ]);
+
+      allow update: if isSignedIn() &&
+        request.auth.uid == userId &&
+        isValidId(threadId) &&
+        isValidChatThread(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'modelTier', 'lastPreview', 'messageCount', 'updatedAt'
+        ]);
+
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(threadId);
+
+      match /messages/{messageId} {
+        allow get: if isSignedIn() && request.auth.uid == userId && isValidId(threadId) && isValidId(messageId);
+        allow list: if isSignedIn() && request.auth.uid == userId && isValidId(threadId);
+        allow create: if isSignedIn() &&
+          request.auth.uid == userId &&
+          isValidId(threadId) &&
+          isValidId(messageId) &&
+          isValidChatMessage(incoming()) &&
+          incoming().keys().hasAll([
+            'role', 'text', 'modelUsed', 'ttftMs', 'durationMs', 'outputTokens',
+            'promptTokens', 'tokensPerSecond', 'exactTokenCount', 'usedWebSearch',
+            'knowledgeCount', 'sourceTitles', 'sourceUrls', 'createdAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'role', 'text', 'modelUsed', 'ttftMs', 'durationMs', 'outputTokens',
+            'promptTokens', 'tokensPerSecond', 'exactTokenCount', 'usedWebSearch',
+            'knowledgeCount', 'sourceTitles', 'sourceUrls', 'createdAt'
+          ]);
+        allow update: if false;
+        allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(threadId) && isValidId(messageId);
+      }
+    }
+
+    match /users/{userId}/apiKeys/{keyId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(keyId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+        request.auth.uid == userId &&
+        isValidId(keyId) &&
+        isValidApiKeyRecord(incoming()) &&
+        incoming().status == 'ACTIVE' &&
+        incoming().usageCount == 0 &&
+        incoming().keys().hasAll([
+          'name', 'keyPrefix', 'keyHash', 'scopes', 'status', 'usageCount', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'name', 'keyPrefix', 'keyHash', 'scopes', 'status', 'usageCount', 'createdAt', 'updatedAt'
+        ]);
+
+      allow update: if isSignedIn() &&
+        request.auth.uid == userId &&
+        isValidId(keyId) &&
+        isValidApiKeyRecord(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().keyHash == existing().keyHash &&
+        incoming().keyPrefix == existing().keyPrefix &&
+        (
+          (
+            existing().status == 'ACTIVE' &&
+            incoming().status == 'ACTIVE' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['usageCount', 'lastUsedAt', 'updatedAt'])
+          ) ||
+          (
+            existing().status == 'ACTIVE' &&
+            incoming().status == 'REVOKED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(keyId);
+    }
+  }
+}

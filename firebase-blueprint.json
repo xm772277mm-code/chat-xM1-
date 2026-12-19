@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "KnowledgeEntry": {
+      "title": "KnowledgeEntry",
+      "description": "User-submitted knowledge fact that undergoes live web and AI verification before human approval into the active RAG database.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["TECH", "SCIENCE", "HISTORY", "NEWS", "GENERAL"] },
+        "sourceUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "verificationStatus": { "type": "string", "enum": ["UNVERIFIED", "VERIFIED", "NEEDS_REVIEW", "CONTRADICTED"] },
+        "confidenceScore": { "type": "integer" },
+        "evidenceSummary": { "type": "string" },
+        "verificationSources": { "type": "array" },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "verifiedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "authorName", "title", "content", "category", "sourceUrl",
+        "status", "verificationStatus", "confidenceScore", "evidenceSummary",
+        "verificationSources", "reviewNote", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Named chat workspace session belonging strictly to one user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "modelTier": { "type": "string", "enum": ["XM1", "XM1_FAST"] },
+        "lastPreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "modelTier", "lastPreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Immutable chat message with real streaming telemetry and cited sources.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "ttftMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "outputTokens": { "type": "integer" },
+        "promptTokens": { "type": "integer" },
+        "tokensPerSecond": { "type": "number" },
+        "exactTokenCount": { "type": "boolean" },
+        "usedWebSearch": { "type": "boolean" },
+        "knowledgeCount": { "type": "integer" },
+        "sourceTitles": { "type": "array" },
+        "sourceUrls": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "role", "text", "modelUsed", "ttftMs", "durationMs", "outputTokens",
+        "promptTokens", "tokensPerSecond", "exactTokenCount", "usedWebSearch",
+        "knowledgeCount", "sourceTitles", "sourceUrls", "createdAt"
+      ]
+    },
+    "ApiKeyRecord": {
+      "title": "ApiKeyRecord",
+      "description": "User API key vault entry storing ONLY masked prefix and SHA-256 hash (never plaintext).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "keyPrefix": { "type": "string" },
+        "keyHash": { "type": "string" },
+        "scopes": { "type": "array" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REVOKED"] },
+        "usageCount": { "type": "integer" },
+        "lastUsedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "keyPrefix", "keyHash", "scopes", "status", "usageCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/knowledgeEntries/{entryId}": {
+      "schema": { "$ref": "KnowledgeEntry" },
+      "description": "Approved shared knowledge base and owner-managed review queue."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Legacy flat user chat history kept for backwards compatibility."
+    },
+    "/users/{userId}/threads/{threadId}": {
+      "schema": { "$ref": "ChatThread" },
+      "description": "User-isolated workspace conversation threads."
+    },
+    "/users/{userId}/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Immutable messages inside a specific conversation thread."
+    },
+    "/users/{userId}/apiKeys/{keyId}": {
+      "schema": { "$ref": "ApiKeyRecord" },
+      "description": "Zero-trust API key vault storing SHA-256 hashes only."
+    }
+  }
+}

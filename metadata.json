@@ -1,0 +1,6 @@
+{
+  "name": "chat xM1",
+  "description": "بيئة عمل chat xM1 العربية للذكاء الاصطناعي: محادثة صوتية ونصية ووسائط متعددة وفويس نوتس بصوت Gemini، مشغّل هاتف ذكي، قائمة عائمة ووضع شاشة القفل، متصفح وكيل آمن، مساحة عمل معزولة وتوليد مشاريع، وثيمات مخصصة بالكامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

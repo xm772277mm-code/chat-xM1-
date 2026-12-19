@@ -1,0 +1,263 @@
+<resources>
+    <string name="app_name">chat xM1</string>
+    <string name="model_xm1">chat xM1</string>
+    <string name="model_xm1_fast">chat xM1 Fast</string>
+
+    <!-- Navigation -->
+    <string name="nav_chat">المحادثة</string>
+    <string name="nav_agent">الوكيل</string>
+    <string name="nav_browser">المتصفح</string>
+    <string name="nav_hub">الربط</string>
+    <string name="nav_knowledge">القاعدة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Auth -->
+    <string name="auth_headline">chat xM1</string>
+    <string name="auth_body">مساعدك الذكي المتكامل: محادثة صوتية ونصية ووسائط متعددة، فويس نوتس بصوت Gemini، تحكم ذكي في الهاتف، متصفح آمن، وربط مباشر مع Google.</string>
+    <string name="auth_google_button">المتابعة بحساب Google</string>
+    <string name="auth_signing_in">جارٍ تسجيل الدخول…</string>
+    <string name="auth_privacy_note">تُحفظ جلساتك ومفاتيحك المشفّرة بأمان داخل حسابك الخاص.</string>
+    <string name="auth_error_prefix">تعذر تسجيل الدخول:</string>
+    <string name="sign_out">تسجيل الخروج</string>
+
+    <!-- Chat Workspace -->
+    <string name="chat_new_thread">محادثة جديدة</string>
+    <string name="chat_threads_title">المحادثات والمشاريع</string>
+    <string name="chat_toggle_web">الويب الحي</string>
+    <string name="chat_toggle_kb">القاعدة المعتمدة</string>
+    <string name="chat_toggle_google">سياق Google</string>
+    <string name="chat_input_hint">اكتب رسالة أو الصق رابط https://…</string>
+    <string name="chat_send_cd">إرسال</string>
+    <string name="chat_clear_cd">حذف المحادثة</string>
+    <string name="chat_empty_title">كيف يمكنني مساعدتك اليوم؟</string>
+    <string name="chat_empty_desc">يمكنك البحث في الإنترنت، الاستعانة بالقاعدة المعتمدة، أو تفعيل سياق Gmail وCalendar وDrive.</string>
+    <string name="chat_prompt_1">لخّص لي آخر رسائلي ومواعيدي القادمة من Google</string>
+    <string name="chat_prompt_2">ما أحدث الحقائق العلمية عن الحوسبة الكمومية؟</string>
+    <string name="chat_prompt_3">صمّم هيكل مشروع تطبيق حديث وقائمة مهام عملية</string>
+    <string name="chat_stage_kb">مطابقة المعارف المعتمدة…</string>
+    <string name="chat_stage_google">قراءة سياق Google المتصل…</string>
+    <string name="chat_stage_web">جلب مصادر الويب الحية…</string>
+    <string name="chat_stage_ai">جارٍ الرد…</string>
+    <string name="chat_sources_label">المصادر</string>
+    <string name="chat_retry">إعادة المحاولة</string>
+    <string name="chat_stop">إيقاف</string>
+    <string name="chat_delete_thread_title">حذف المحادثة؟</string>
+    <string name="chat_delete_thread_body">سيتم حذف هذه الجلسة ورسائلها نهائيًا.</string>
+    <string name="confirm_delete">حذف</string>
+    <string name="cancel">إلغاء</string>
+
+    <!-- Hub (Google Workspace + API Vault) -->
+    <string name="hub_title">الربط والخزنة</string>
+    <string name="hub_tab_google">خدمات Google</string>
+    <string name="hub_tab_vault">مفاتيح API</string>
+    <string name="hub_google_connect">ربط خدمات Google Workspace</string>
+    <string name="hub_google_reconnect">تحديث صلاحيات Google</string>
+    <string name="hub_google_connected">متصل بصلاحيات OAuth</string>
+    <string name="hub_google_disconnected">غير مرتبط بعد</string>
+    <string name="hub_google_desc">امنح الإذن لقراءة رسائل Gmail، والمواعيد، وملفات Drive، والمستندات، والجداول، وجهات الاتصال واستخدامها داخل chat xM1. لن يُنفذ أي إرسال أو إنشاء دون موافقتك الصريحة.</string>
+    <string name="hub_gmail_title">Gmail</string>
+    <string name="hub_calendar_title">Google Calendar</string>
+    <string name="hub_drive_title">Drive · Docs · Sheets</string>
+    <string name="hub_contacts_title">Google Contacts</string>
+    <string name="hub_refresh">تحديث</string>
+    <string name="hub_compose_email">رسالة جديدة</string>
+    <string name="hub_new_event">موعد جديد</string>
+    <string name="hub_drive_search_hint">ابحث في ملفات Drive أو Docs أو Sheets…</string>
+    <string name="hub_quick_apps">اختصارات Google السريعة</string>
+    <string name="hub_approval_title">تأكيد بشري قبل التنفيذ</string>
+    <string name="hub_confirm_send">تأكيد وإرسال</string>
+    <string name="hub_confirm_create">تأكيد وإنشاء</string>
+
+    <!-- API Vault -->
+    <string name="vault_title">خزنة مفاتيح chat xM1</string>
+    <string name="vault_desc">تُولّد المفاتيح عشوائيًا وتُعرض مرة واحدة فقط. يُحفظ في قاعدة البيانات تجزئة SHA-256 والبادئة المقنّعة فقط دون أي نص صريح.</string>
+    <string name="vault_create_button">إنشاء مفتاح جديد</string>
+    <string name="vault_empty">لا توجد مفاتيح API بعد. أنشئ مفتاحك الأول لإدارته واختباره.</string>
+    <string name="vault_key_name_label">اسم المفتاح (مثال: Production App)</string>
+    <string name="vault_scopes_label">الصلاحيات</string>
+    <string name="vault_once_title">انسخ مفتاحك الآن</string>
+    <string name="vault_once_warning">لن يظهر هذا المفتاح مرة أخرى بعد إغلاق النافذة لأنه لا يُخزن كنص صريح في السحابة.</string>
+    <string name="vault_copy">نسخ</string>
+    <string name="vault_done">تم الحفظ والنسخ</string>
+    <string name="vault_revoke">إلغاء التفعيل</string>
+    <string name="vault_test">اختبار</string>
+    <string name="vault_active">نشط</string>
+    <string name="vault_revoked">ملغى</string>
+    <string name="vault_snippets_title">قوالب التكامل (لربط خادمك الخاص)</string>
+    <string name="vault_honest_note">ملاحظة: لا يشغل هذا التطبيق خادم استضافة API عام منفصل؛ تُستخدم المفاتيح للتحقق داخل بيئة العمل ومختبر الاختبار المدمج أو في خادمك الخاص.</string>
+
+    <!-- Knowledge Base -->
+    <string name="kb_title">قاعدة المعرفة</string>
+    <string name="kb_subtitle">إدخال ← فحص آلي بالويب ← اعتماد بشري</string>
+    <string name="kb_tab_approved">المعتمدة</string>
+    <string name="kb_tab_pending">قيد المراجعة</string>
+    <string name="kb_tab_rejected">المرفوضة</string>
+    <string name="kb_search_hint">ابحث في العناوين أو المحتوى…</string>
+    <string name="kb_add_fab">إضافة</string>
+    <string name="kb_empty_approved">لا توجد معارف معتمدة بعد.</string>
+    <string name="kb_empty_pending">لا توجد مساهمات قيد المراجعة حاليًا.</string>
+    <string name="kb_empty_rejected">لا توجد مدخلات مرفوضة.</string>
+    <string name="kb_verify_button">تشغيل الفحص الآلي</string>
+    <string name="kb_verifying">جارٍ جلب الويب والتحقق…</string>
+    <string name="kb_approve_button">اعتماد</string>
+    <string name="kb_reject_button">رفض</string>
+    <string name="kb_delete_button">حذف</string>
+    <string name="kb_confidence_label">الثقة</string>
+    <string name="kb_evidence_label">الأدلة</string>
+    <string name="kb_sources_inspected">المصادر</string>
+    <string name="kb_review_note_label">ملاحظة المراجع</string>
+    <string name="kb_add_title">إضافة معلومة للتحقق</string>
+    <string name="kb_field_title">العنوان</string>
+    <string name="kb_field_content">نص المعلومة</string>
+    <string name="kb_field_url">رابط مصدر (اختياري https://)</string>
+    <string name="kb_field_category">التصنيف</string>
+    <string name="kb_submit_pending">إرسال للمراجعة</string>
+    <string name="kb_decision_note_hint">سبب القرار (اختياري)</string>
+    <string name="kb_validation_error">يرجى إدخال عنوان (حرفين+) ونص (10 أحرف+) ورابط https:// صحيح إن وُجد.</string>
+    <string name="kb_need_verify_hint">شغّل الفحص الآلي أولًا قبل الاعتماد.</string>
+
+    <!-- Categories -->
+    <string name="cat_all">الكل</string>
+
+    <!-- Settings & Telemetry -->
+    <string name="tel_title">الإعدادات والقياس</string>
+    <string name="tel_subtitle">أداء حقيقي لنموذج chat xM1 وحالة الحساب</string>
+    <string name="tel_avg_speed">متوسط السرعة</string>
+    <string name="tel_avg_ttft">أول حرف</string>
+    <string name="tel_total_tokens">إجمالي التوكنات</string>
+    <string name="tel_web_grounded">موثق بالويب</string>
+    <string name="tel_chart_title">السرعة الفعلية (tok/s)</string>
+    <string name="tel_chart_empty">أرسل رسالة في المحادثة لبدء قياس السرعة الفعلية.</string>
+    <string name="tel_kb_stats_title">حالة قاعدة المعرفة</string>
+    <string name="tel_transparency_title">شفافية المحرك</string>
+    <string name="tel_transparency_body">تعمل بيئة عمل chat xM1 (وchat xM1 Fast) فعليًا على نماذج Gemini السحابية عبر Firebase AI Logic (gemini-4-hydrogen وgemini-3.5-flash-lite). جميع سرعات التدفق والتوكنات تُقاس من الاستجابة الحقيقية، والتوكنات التقديرية تُعلّم برمز ~.</string>
+    <string name="tel_account_section">الحساب المتصل</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_open_link">فتح الرابط</string>
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_threads_menu">فتح قائمة المحادثات</string>
+
+    <!-- Agent Browser -->
+    <string name="browser_url_hint">اطلب من chat xM1 البحث أو فتح موقع أو التلخيص…</string>
+    <string name="browser_new_tab">إعادة تعيين</string>
+    <string name="browser_tabs_title">الجلسة الحالية</string>
+    <string name="browser_start_title">متصفح الوكيل الآمن</string>
+    <string name="browser_start_subtitle">محرك تصفح مخصّص لوكيل chat xM1 مع Safe Browsing وحظر SSL غير الموثوق وتحويل تلقائي إلى Chrome الآمن.</string>
+    <string name="browser_agent_button">السجل</string>
+    <string name="browser_agent_title">مهام chat xM1 الحية</string>
+    <string name="browser_agent_hint">اكتب مهمة للوكيل (بحث، فتح رابط، تلخيص)…</string>
+    <string name="browser_agent_run">تنفيذ</string>
+    <string name="browser_agent_stop">إيقاف</string>
+    <string name="browser_agent_working">chat xM1 يعمل الآن بأمان…</string>
+    <string name="browser_open_chrome">فتح في Chrome الآمن</string>
+    <string name="browser_security_title">إعدادات أمان متصفح الوكيل</string>
+    <string name="browser_security_auto_chrome">تحويل تلقائي إلى Chrome الآمن</string>
+    <string name="browser_security_auto_chrome_desc">عند رفض تسجيل الدخول أو رصد تحقق بشري/حماية ضد المتصفحات المدمجة.</string>
+    <string name="browser_security_3p_cookies">ملفات الارتباط للطرف الثالث</string>
+    <string name="browser_security_3p_cookies_desc">معطّلة افتراضيًا للخصوصية؛ فعّلها يدويًا فقط إن تطلب الموقع ذلك.</string>
+    <string name="browser_menu_save_kb">حفظ الصفحة في قاعدة المعرفة</string>
+    <string name="browser_menu_copy_url">نسخ الرابط</string>
+    <string name="browser_menu_clear_data">مسح الكاش وملفات الارتباط</string>
+    <string name="browser_open_in_app">تشغيل في متصفح الوكيل</string>
+
+    <!-- Phone Operator (chat xM1 Operator) -->
+    <string name="operator_service_label">مشغّل chat xM1</string>
+    <string name="operator_accessibility_service_desc">تُستخدم خدمة إمكانية الوصول فقط عند تشغيل أمر صريح منك داخل مشغّل chat xM1 لقراءة عناصر الشاشة الحالية وتنفيذ نقرات أو تمرير أو إدخال نص لتنفيذ مهمتك. لا تعمل الخدمة في الخلفية ولا تُرسل كلمات المرور إطلاقًا.</string>
+    <string name="operator_tab_phone">مشغّل الهاتف</string>
+    <string name="operator_tab_browser">متصفح الوكيل</string>
+    <string name="operator_title">مشغّل chat xM1 للهاتف</string>
+    <string name="operator_status_enabled">إمكانية الوصول مفعّلة — تحكم كامل متاح</string>
+    <string name="operator_status_disabled">إمكانية الوصول غير مفعّلة — الإجراءات المباشرة متاحة</string>
+    <string name="operator_enable_a11y">تفعيل إمكانية الوصول</string>
+    <string name="operator_manage_a11y">الإعدادات</string>
+    <string name="operator_active_badge">جاهز لتنفيذ المهام بموافقتك</string>
+    <string name="operator_transparency_note">يعمل مشغّل chat xM1 على نماذج Gemini السحابية عبر Firebase AI Logic مع خدمة إمكانية الوصول الرسمية في Android بموافقتك الصريحة فقط؛ ولا يتجاوز أي حماية نظام.</string>
+    <string name="operator_quick_missions">مهام سريعة</string>
+    <string name="operator_command_hint">تحدث أو اكتب أمرًا للهاتف (مثل: افتح الواي فاي)…</string>
+    <string name="operator_mic_cd">إدخال أمر صوتي</string>
+    <string name="operator_mic_permission_denied">يلزم منح صلاحية الميكروفون للأوامر الصوتية.</string>
+    <string name="operator_listening_hint">جارٍ الاستماع… تكلّم الآن بالعربية</string>
+    <string name="operator_tts_toggle_cd">تشغيل أو إيقاف نطق الردود صوتيًا</string>
+    <string name="operator_speak_cd">قراءة الرد صوتيًا</string>
+    <string name="operator_result_title">النتيجة</string>
+    <string name="operator_copied">تم نسخ النتيجة</string>
+    <string name="operator_log_title">سجل الخطوات الحية</string>
+    <string name="operator_clear_log_cd">مسح السجل</string>
+    <string name="operator_disclosure_title">إفصاح قبل تفعيل إمكانية الوصول</string>
+    <string name="operator_disclosure_body">يحتاج مشغّل chat xM1 إلى إذن إمكانية الوصول في Android فقط لقراءة هيكل عناصر الشاشة النشطة وتنفيذ النقرات أو الكتابة أو التمرير نيابةً عنك عند تشغيل أمر صريح صوتي أو مكتوب.\n\n• لا يجمع التطبيق أي بيانات في الخلفية.\n• تُحجب حقول كلمات المرور تمامًا ولا تُرسل للسحابة.\n• تتوقف الإجراءات الحساسة (مثل إرسال/دفع/حذف) لانتظار تأكيدك.\n• يمكنك إيقاف الخدمة في أي لحظة من إعدادات الهاتف.</string>
+    <string name="operator_disclosure_confirm">أوافق وافتح الإعدادات</string>
+    <string name="operator_sensitive_title">تأكيد إجراء حساس</string>
+    <string name="operator_sensitive_body">يرغب الوكيل في تنفيذ الإجراء التالي. هل تؤكد المتابعة؟</string>
+    <string name="operator_sensitive_confirm">تأكيد وتنفيذ</string>
+
+    <!-- Floating Overlay & Lock Screen Operator -->
+    <string name="operator_overlay_title">القائمة العائمة فوق التطبيقات</string>
+    <string name="operator_overlay_active">نشطة الآن فوق التطبيقات</string>
+    <string name="operator_overlay_inactive">متوقفة — اضغط للتفعيل فوق التطبيقات</string>
+    <string name="operator_overlay_start">تشغيل القائمة العائمة</string>
+    <string name="operator_overlay_stop">إيقاف القائمة العائمة</string>
+    <string name="operator_overlay_perm_btn">منح إذن الظهور فوق التطبيقات</string>
+    <string name="operator_overlay_disclosure_title">إفصاح قبل الظهور فوق التطبيقات</string>
+    <string name="operator_overlay_disclosure_body">يُظهر مشغّل chat xM1 زرًا عائمًا صغيرًا وقائمة تحكم اختيارية فوق التطبيقات لتشغيل الميكروفون والأوامر الصوتية بسرعة وإيقاف المهام أو تأكيد الإجراءات الحساسة دون العودة للتطبيق.\n\n• يمكنك تحريك الزر أو إغلاقه في أي لحظة.\n• لا يلتقط الزر كلمات المرور ولا يضغط تلقائيًا دون أمرك.</string>
+    <string name="operator_overlay_disclosure_confirm">موافق، افتح الإعدادات</string>
+    <string name="operator_overlay_notif_channel">مشغّل chat xM1 العائم</string>
+    <string name="operator_overlay_notif_title">مشغّل chat xM1 جاهز</string>
+    <string name="operator_overlay_notif_text">اضغط لفتح شاشة الأوامر الصوتية حتى مع شاشة القفل.</string>
+    <string name="operator_overlay_notif_open_lock">شاشة القفل</string>
+    <string name="operator_overlay_notif_stop">إيقاف</string>
+    <string name="operator_lock_open_btn">وضع شاشة القفل</string>
+    <string name="operator_lock_title">مشغّل chat xM1 — شاشة القفل</string>
+    <string name="operator_lock_subtitle">استمع ونفّذ الأوامر السريعة فورًا. يطلب Android فتح القفل فقط عند تشغيل تطبيقات محمية.</string>
+    <string name="operator_lock_unlock_btn">فتح القفل والتطبيق</string>
+    <string name="operator_lock_close_btn">إغلاق</string>
+    <string name="operator_lock_note">يدعم الظهور فوق شاشة القفل عبر واجهات Android الرسمية مع احترام قفل الشاشة والأمان البيومتري.</string>
+    <string name="operator_floating_title">chat xM1 · تحكم سريع</string>
+    <string name="operator_floating_mic">تحدث الآن</string>
+    <string name="operator_floating_listening">جارٍ الاستماع…</string>
+    <string name="operator_floating_open_app">فتح التطبيق</string>
+    <string name="operator_floating_lock_mode">وضع القفل</string>
+    <string name="operator_floating_hide">إخفاء</string>
+    <string name="operator_floating_close">إغلاق</string>
+    <string name="operator_speed_fast">فوري</string>
+    <string name="operator_speed_cloud">سحابي سريع</string>
+    <string name="operator_overlay_started_toast">تم تشغيل القائمة العائمة فوق التطبيقات</string>
+    <string name="operator_overlay_perm_needed">يرجى منح إذن الظهور فوق التطبيقات أولًا</string>
+
+    <!-- Simplified Navigation & Settings Hub -->
+    <string name="nav_tasks">المهام</string>
+    <string name="tasks_tab_operator">مشغّل الهاتف</string>
+    <string name="tasks_tab_browser">متصفح الوكيل</string>
+    <string name="tasks_tab_hub">الربط والمفاتيح</string>
+    <string name="tasks_tab_tools">الأدوات</string>
+    <string name="drawer_title">المحادثات والسجلات</string>
+    <string name="drawer_logs_title">سجل مهام الهاتف الأخيرة</string>
+    <string name="drawer_no_logs">لا توجد مهام مسجلة في هذه الجلسة بعد.</string>
+    <string name="drawer_kb_shortcut">قاعدة المعرفة</string>
+    <string name="drawer_settings_cta">الإعدادات والحساب والثيمات</string>
+    <string name="settings_hub_title">الإعدادات والتخصيص</string>
+    <string name="settings_tab_account">الحساب والصلاحيات</string>
+    <string name="settings_tab_model">تخصيص النموذج</string>
+    <string name="settings_tab_theme">الواجهة والثيمات</string>
+    <string name="settings_battery_title">استثناء تحسين البطارية</string>
+    <string name="settings_battery_exempt">مستثنى — يعمل باستقرار في الخلفية</string>
+    <string name="settings_battery_restricted">مقيّد — قد يوقفه النظام تلقائيًا</string>
+    <string name="settings_battery_btn">منح إذن البطارية</string>
+    <string name="settings_battery_desc">يمنع النظام من إيقاف القائمة العائمة أو الأوامر الصوتية قسريًا لتوفير البطارية.</string>
+    <string name="settings_reset_default">استعادة الافتراضي</string>
+    <string name="settings_model_prompt_label">تعليمات إضافية لنموذج chat xM1</string>
+    <string name="settings_model_prompt_hint">مثال: أجب باختصار دائمًا وفضّل النقاط العملية…</string>
+    <string name="settings_model_temp">درجة الإبداع (Temperature)</string>
+    <string name="settings_model_thinking">عمق التفكير</string>
+    <string name="settings_model_steps">أقصى خطوات لمشغّل الهاتف</string>
+    <string name="settings_model_autospeak">نطق ردود مشغّل الهاتف تلقائيًا</string>
+    <string name="settings_theme_presets">ألوان الواجهة (ثيمات هادئة)</string>
+    <string name="settings_theme_accents">اللون الأساسي</string>
+    <string name="settings_theme_font">حجم الخط</string>
+    <string name="settings_theme_corners">استدارة الحواف</string>
+    <string name="settings_theme_compact">الوضع المدمج (مسافات أصغر)</string>
+    <string name="settings_theme_metrics">إظهار شارات السرعة والتوكنات</string>
+    <string name="chat_voice_hint">تحدث الآن…</string>
+    <string name="chat_quick_operator">نفّذ على الهاتف</string>
+    <string name="chat_voice_cd">تحدث صوتيًا</string>
+</resources>
